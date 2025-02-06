@@ -1,22 +1,28 @@
-The result folder name is chosen set based on the name of the input folder and gets dynamically updated according to analysis steps and includes information about chose –length_to_extract parameter (after initial TRS step is done) and bout the chosen –threshold for cd_hit (added after clustering is complete) 
-    • TRS_output – contains four files:
-        1. *_results.csv – raw results of TRS analysis contains information about all sequences flanked by trinucleotide repeats including to which class this repeat belongs to. 
-        2. Interiors.txt – temporary file that stores the results of currently analyzed FASTA file, get’s overwritten each time the analysis progresses to another file
-        3. combined_sequences.fasta – contains short sequences( dependant on –length_to_extract argument) flanked by left and right (sequence direction is denoted by L/R and the class of TRS by a number 1-60) ended trinucleotide repeats  
-        4. combined_sequences_unique.fasta – contains the same data the combined_sequences.fasta does with addition of the unique identifier corresponding to the row sequence can be found in in *_results.csv file
-      
-    • cd-hit_results – contains two files and a folder:
-        1. combined_sequences_unique_cdhit.clstr – contains cd-hit genereated clustering result
-        2. combined_sequences_unique_cdhit – contains all sequences that were found in clusters with more than 1 member
-        3. fasta_clusters folder – contains the clustering results for clusters of all sizes as well as breakdown of clusters of a given size (separate folders).
-           
-    • filtered_sequences – one file:
-    1. not_in_clusters_combined_sequences_unique.fasta – content is the same as in cluster_size_1 so all sequences belonging to clusters with only one member
+## Pipeline Result Folder Structure
 
-    • intermediate_sequences – one file :
-    1. full_sequences.fasta – full sequences created from flanking sequences that passed were found to be unique
-      
-    • final_results – one file:
-    1. full_sequences_final.fasta – full sequences that were found to be unique
+The result folder name is dynamically updated based on the input folder name and analysis steps. It includes information about the chosen `--length_to_extract` parameter (after the initial TRS step) and the chosen `--threshold` for `cd-hit` (after clustering is complete).
 
-              
+### TRS_output
+Contains four files:
+1. `*_results.csv` – Raw results of TRS analysis, containing information about all sequences flanked by trinucleotide repeats, including the class to which the repeat belongs.
+2. `Interiors.txt` – Temporary file storing results of the currently analyzed FASTA file, overwritten when progressing to another file.
+3. `combined_sequences.fasta` – Contains short sequences (dependent on `--length_to_extract` argument) flanked by left and right trinucleotide repeats. The sequence direction is denoted by `L/R`, and the TRS class by a number (1-60).
+4. `combined_sequences_unique.fasta` – Similar to `combined_sequences.fasta` but includes a unique identifier corresponding to the row where the sequence is found in `*_results.csv`.
+
+### cd-hit_results
+Contains two files and a folder:
+1. `combined_sequences_unique_cdhit.clstr` – `cd-hit` generated clustering result.
+2. `combined_sequences_unique_cdhit` – Contains all sequences found in clusters with more than one member.
+3. `fasta_clusters/` – Folder containing clustering results for clusters of all sizes, including separate subfolders for clusters of a given size.
+
+### filtered_sequences
+Contains one file:
+1. `not_in_clusters_combined_sequences_unique.fasta` – Contains sequences that belong to clusters with only one member (equivalent to `cluster_size_1`).
+
+### intermediate_sequences
+Contains one file:
+1. `full_sequences.fasta` – Full sequences created from flanking sequences that were found to be unique.
+
+### final_results
+Contains one file:
+1. `full_sequences_final.fasta` – Full sequences that were found to be unique after all processing steps.
